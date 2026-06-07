@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Roadmap — 6 Month Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090e;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --text: #f0eff8;
+    --muted: #6b6a7c;
+    --muted2: #4a4958;
+
+    --m1: #7c6ff7; --m1b: #2d2a5e; --m1l: rgba(124,111,247,0.12);
+    --m2: #34d399; --m2b: #0d3326; --m2l: rgba(52,211,153,0.12);
+    --m3: #fb923c; --m3b: #3d1c08; --m3l: rgba(251,146,60,0.12);
+    --m4: #f472b6; --m4b: #3d0f2a; --m4l: rgba(244,114,182,0.12);
+    --m5: #38bdf8; --m5b: #0b2a3d; --m5l: rgba(56,189,248,0.12);
+    --m6: #a78bfa; --m6b: #2a1f4a; --m6l: rgba(167,139,250,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: clamp(44px, 8vw, 88px) clamp(18px, 5vw, 48px) clamp(30px, 5vw, 56px);
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(124,111,247,0.12), transparent 78%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--m1);
+    background: var(--m1l);
+    border: 1px solid rgba(124,111,247,0.25);
+    border-radius: 100px;
+    padding: 4px 14px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    position: relative;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(2.25rem, 9vw, 5.25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    margin: 0 auto 14px;
+    max-width: 980px;
+    background: linear-gradient(135deg, #fff 0%, #a89af0 60%, #7c6ff7 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero p {
+    position: relative;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    max-width: 580px;
+    margin: 0 auto 28px;
+  }
+
+  /* STATS */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 14px);
+    padding: 0 clamp(16px, 5vw, 48px) clamp(28px, 5vw, 42px);
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(14px, 3vw, 22px) 12px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border-hover); }
+  .stat-num {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1.55rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* DAILY SCHEDULE */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 clamp(16px, 5vw, 48px);
+    margin: 0 auto 10px;
+    max-width: 980px;
+  }
+  .daily-wrap {
+    padding: 0 clamp(16px, 5vw, 48px) 28px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .daily-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 12px);
+  }
+  .daily-slot {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(12px, 3vw, 18px) 8px;
+    text-align: center;
+  }
+  .daily-dur {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1.05rem, 3vw, 1.35rem);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .daily-act {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    overflow-wrap: anywhere;
+  }
+
+  /* OVERALL PROGRESS */
+  .overall-bar-wrap {
+    padding: 0 clamp(16px, 5vw, 48px) 32px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .overall-bar-bg {
+    background: var(--bg3);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .overall-bar-fill {
+    height: 8px;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #7c6ff7, #38bdf8);
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  /* PHASES */
+  .phases-wrap {
+    padding: 0 clamp(16px, 5vw, 48px) 40px;
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .phase {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .phase:hover { border-color: var(--border-hover); }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(14px, 3vw, 18px);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .phase-dot {
+    width: 44px; min-height: 44px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .phase-info { flex: 1; min-width: 0; }
+  .phase-name {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(0.92rem, 2vw, 1rem);
+    font-weight: 600;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+  .mini-bar-bg {
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    height: 4px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 4px;
+    border-radius: 100px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  .phase-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    text-align: right;
+    min-width: 32px;
+  }
+  .phase-arrow {
+    font-size: 16px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.25s;
+    line-height: 1;
+  }
+  .phase.open .phase-arrow { transform: rotate(180deg); }
+
+  .phase-body {
+    display: none;
+    padding: 0 clamp(14px, 3vw, 18px) 16px;
+  }
+  .phase.open .phase-body { display: block; }
+
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 14px 0 8px;
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .topic-item:last-child { border-bottom: none; }
+  .topic-item:active { opacity: 0.7; }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--muted2);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    background: transparent;
+  }
+  .check-box.done {
+    border-color: transparent;
+  }
+  .check-box svg {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.15s;
+  }
+  .check-box.done svg { opacity: 1; transform: scale(1); }
+
+  .topic-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: color 0.15s;
+    flex: 1;
+    line-height: 1.45;
+  }
+  .topic-item.done .topic-text {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px 16px 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted2);
+    letter-spacing: 0.06em;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+
+  /* Animations */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero { animation: fadeSlideIn 0.5s ease both; }
+  .stats-bar { animation: fadeSlideIn 0.5s 0.1s ease both; }
+  .daily-wrap { animation: fadeSlideIn 0.5s 0.15s ease both; }
+  .phases-wrap { animation: fadeSlideIn 0.5s 0.2s ease both; }
+
+  @media (min-width: 760px) {
+    body { font-size: 16px; }
+    .phases-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phase.open { grid-row: span 2; }
+  }
+
+  @media (max-width: 520px) {
+    .stats-bar { grid-template-columns: 1fr; }
+    .daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phase-header {
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .phase-count { padding-top: 3px; }
+    .phase-arrow { padding-top: 2px; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-tag { font-size: 10px; padding-inline: 10px; }
+    .phase-header { flex-wrap: wrap; }
+    .phase-info { flex-basis: calc(100% - 56px); }
+    .phase-count { margin-left: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">6-Month Plan · 2025–2026</div>
+  <h1>AI/ML Roadmap</h1>
+  <p>Track your journey from Python fundamentals to production MLOps.</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-num" id="stat-done" style="color:#7c6ff7">0</div>
+    <div class="stat-lbl">Done</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="stat-pct" style="color:#34d399">0%</div>
+    <div class="stat-lbl">Progress</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="stat-months" style="color:#38bdf8">0</div>
+    <div class="stat-lbl">Months</div>
+  </div>
+</div>
+
+<div class="section-label">Daily Schedule — 3–4 hrs</div>
+<div class="daily-wrap">
+  <div class="daily-grid">
+    <div class="daily-slot"><div class="daily-dur">1h</div><div class="daily-act">Theory</div></div>
+    <div class="daily-slot"><div class="daily-dur">1h</div><div class="daily-act">Coding</div></div>
+    <div class="daily-slot"><div class="daily-dur">1h</div><div class="daily-act">Project</div></div>
+    <div class="daily-slot"><div class="daily-dur">30m</div><div class="daily-act">Interview</div></div>
+  </div>
+</div>
+
+<div class="section-label">Overall Progress</div>
+<div class="overall-bar-wrap">
+  <div class="overall-bar-bg">
+    <div class="overall-bar-fill" id="overall-bar"></div>
+  </div>
+</div>
+
+<div class="section-label">Months</div>
+<div class="phases-wrap" id="phases"></div>
+
+<div class="footer">tap topics to mark complete · progress saves locally</div>
+
+<script>
+const PHASES = [
+  {
+    id:'M1', name:'Python + Mathematics', short:'Month 1',
+    color:'#7c6ff7', bg:'rgba(124,111,247,0.15)', text:'#c4bcff',
+    sections:[
+      {name:'Python', items:['Variables & data types','Loops & conditions','Functions','OOP concepts','File handling','Exception handling','NumPy','Pandas']},
+      {name:'Mathematics', items:['Linear algebra (vectors, matrices)','Probability','Mean, median, mode','Standard deviation']},
+      {name:'Projects', items:['Student result analyzer','Employee salary analysis','CSV data processing']}
+    ]
+  },
+  {
+    id:'M2', name:'Data Analysis & Viz', short:'Month 2',
+    color:'#34d399', bg:'rgba(52,211,153,0.15)', text:'#6ee7b7',
+    sections:[
+      {name:'Pandas advanced', items:['Data cleaning','Missing value handling','Feature engineering']},
+      {name:'Visualization', items:['Matplotlib','Plotly']},
+      {name:'SQL', items:['Joins','Group By','Subqueries','Views','Stored procedures']},
+      {name:'Projects', items:['Sales dashboard','COVID data analysis','Employee attrition analysis']}
+    ]
+  },
+  {
+    id:'M3', name:'Machine Learning', short:'Month 3',
+    color:'#fb923c', bg:'rgba(251,146,60,0.15)', text:'#fdba74',
+    sections:[
+      {name:'Concepts', items:['Supervised learning','Unsupervised learning']},
+      {name:'Algorithms', items:['Linear regression','Logistic regression','Decision tree','Random forest','KNN','Naive Bayes','K-Means clustering']},
+      {name:'Evaluation', items:['Accuracy','Precision & recall','F1 score','Confusion matrix']},
+      {name:'Projects', items:['House price prediction','Employee salary prediction','Customer churn prediction']}
+    ]
+  },
+  {
+    id:'M4', name:'Deep Learning', short:'Month 4',
+    color:'#f472b6', bg:'rgba(244,114,182,0.15)', text:'#f9a8d4',
+    sections:[
+      {name:'Neural networks', items:['Forward propagation','Backpropagation','Activation functions']},
+      {name:'Frameworks', items:['TensorFlow','Keras','PyTorch basics']},
+      {name:'Projects', items:['Handwritten digit recognition','Face mask detection','Image classification']}
+    ]
+  },
+  {
+    id:'M5', name:'NLP + Generative AI', short:'Month 5',
+    color:'#38bdf8', bg:'rgba(56,189,248,0.15)', text:'#7dd3fc',
+    sections:[
+      {name:'NLP', items:['Text preprocessing','Tokenization','Stemming & lemmatization','TF-IDF']},
+      {name:'Models', items:['RNN','LSTM','Transformers']},
+      {name:'Generative AI', items:['LLM basics','Prompt engineering','RAG','Vector databases']},
+      {name:'Tools', items:['LangChain','FAISS','Ollama']},
+      {name:'Projects', items:['AI chatbot','Resume analyzer','Document Q&A system']}
+    ]
+  },
+  {
+    id:'M6', name:'MLOps + Interview Prep', short:'Month 6',
+    color:'#a78bfa', bg:'rgba(167,139,250,0.15)', text:'#c4b5fd',
+    sections:[
+      {name:'MLOps', items:['Git & GitHub','Docker','FastAPI','Model deployment','CI/CD basics']},
+      {name:'Cloud', items:['AWS basics','GCP basics']},
+      {name:'Advanced projects', items:['UniGuru AI','Smart agriculture AI','Sign language translator','Traffic violation detector','Driver phone usage detection','AI interview assistant']},
+      {name:'Interview prep', items:['Python interview questions','SQL interview questions','ML interview questions','Statistics questions','Data science case studies']}
+    ]
+  }
+];
+
+const KEY = 'ajinkya_roadmap_v2';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+
+function totalItems(phase) {
+  return phase.sections.reduce((s,sec)=>s+sec.items.length,0);
+}
+function doneCount(phaseId) {
+  const p = PHASES.find(p=>p.id===phaseId);
+  return p.sections.reduce((s,sec)=>s+sec.items.filter(i=>state[phaseId+'_'+slugify(i)]).length,0);
+}
+function slugify(s){ return s.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,''); }
+
+function saveState(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+
+function updateSummary(){
+  const total = PHASES.reduce((s,p)=>s+totalItems(p),0);
+  const done = PHASES.reduce((s,p)=>s+doneCount(p.id),0);
+  const started = PHASES.filter(p=>doneCount(p.id)>0).length;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-pct').textContent = Math.round(done/total*100)+'%';
+  document.getElementById('stat-months').textContent = started;
+  document.getElementById('overall-bar').style.width = Math.round(done/total*100)+'%';
+}
+
+function updatePhaseBar(phase){
+  const total = totalItems(phase);
+  const done = doneCount(phase.id);
+  const pct = Math.round(done/total*100);
+  const fill = document.getElementById('fill-'+phase.id);
+  const cnt = document.getElementById('cnt-'+phase.id);
+  if(fill) fill.style.width = pct+'%';
+  if(cnt) cnt.textContent = done+'/'+total;
+}
+
+function buildPhases(){
+  const container = document.getElementById('phases');
+  PHASES.forEach(phase=>{
+    const total = totalItems(phase);
+    const done = doneCount(phase.id);
+    const pct = Math.round(done/total*100);
+
+    const el = document.createElement('div');
+    el.className = 'phase';
+    el.id = 'phase-'+phase.id;
+
+    let sectionsHTML = phase.sections.map(sec=>`
+      <div class="sec-label">${sec.name}</div>
+      ${sec.items.map(item=>{
+        const key = phase.id+'_'+slugify(item);
+        const isDone = !!state[key];
+        return `<div class="topic-item${isDone?' done':''}" data-key="${key}" data-phase="${phase.id}">
+          <div class="check-box${isDone?' done':''}" style="${isDone?'background:'+phase.color+';border-color:'+phase.color:''}">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="topic-text">${item}</span>
+        </div>`;
+      }).join('')}
+    `).join('');
+
+    el.innerHTML = `
+      <div class="phase-header" onclick="togglePhase('${phase.id}')">
+        <div class="phase-dot" style="background:${phase.bg};color:${phase.text}">${phase.short}</div>
+        <div class="phase-info">
+          <div class="phase-name">${phase.name}</div>
+          <div class="mini-bar-bg">
+            <div class="mini-bar-fill" id="fill-${phase.id}" style="width:${pct}%;background:${phase.color}"></div>
+          </div>
+        </div>
+        <div class="phase-count" id="cnt-${phase.id}">${done}/${total}</div>
+        <div class="phase-arrow">▾</div>
+      </div>
+      <div class="phase-body">${sectionsHTML}</div>
+    `;
+
+    container.appendChild(el);
+  });
+
+  // Event delegation on container
+  container.addEventListener('click', e=>{
+    const item = e.target.closest('.topic-item');
+    if(!item) return;
+    const key = item.dataset.key;
+    const phaseId = item.dataset.phase;
+    state[key] = !state[key];
+    saveState();
+
+    const isDone = state[key];
+    item.classList.toggle('done', isDone);
+    const box = item.querySelector('.check-box');
+    box.classList.toggle('done', isDone);
+    const phase = PHASES.find(p=>p.id===phaseId);
+    box.style.background = isDone ? phase.color : '';
+    box.style.borderColor = isDone ? phase.color : '';
+
+    updatePhaseBar(phase);
+    updateSummary();
+  });
+}
+
+function togglePhase(id){
+  const el = document.getElementById('phase-'+id);
+  el.classList.toggle('open');
+}
+
+buildPhases();
+updateSummary();
+</script>
+</body>
+</html>
